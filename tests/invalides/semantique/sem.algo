@@ -1,0 +1,11 @@
+Algorithmique GestionNotes
+Procedure Afficher( note : Reel )
+Debut
+    Ecrire(note);
+FinProcedure
+Variables
+    resultat : Reel;
+Debut
+    resultat <- 6;
+    Afficher();
+Fin

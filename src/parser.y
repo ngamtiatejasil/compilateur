@@ -3,9 +3,13 @@
 #include <stdlib.h>
 #include <string.h>
 
-int yylex(void);
-void yyerror(const char *message);
 extern int yylineno;
+int yylex(void);
+extern int erreur_lexicale;
+extern int yyparse();
+extern FILE *yyin;
+
+void yyerror(const char *message);
 
 char *noms_routines[50];
 int nombres_parametres[50];
@@ -21,20 +25,23 @@ static void declarer_routine(const char *nom, int nb_parametres)
 
 static void verifier_appel(const char *nom, int nb_arguments)
 {
-    int i;
 
+    int i;
     for (i = 0; i < nb_routines; i++) {
         if (strcmp(noms_routines[i], nom) == 0) {
             if (nombres_parametres[i] != nb_arguments) {
-                fprintf(stderr, "Ligne %d : %s attend %d parametre(s), %d recu(s)\n",
-                    yylineno, nom, nombres_parametres[i], nb_arguments);
+
+                fprintf(stderr, "Analyse lexical: ok \nAnalyse syntaxtique: ok \n");
+                fprintf(stderr, "Analyse semantique: Echec \n");
+
+                fprintf(stderr, "Ligne %d : %s attend %d parametre(s), %d recu(s)\n", yylineno, nom, nombres_parametres[i], nb_arguments);
                 erreur_semantique = 1;
             }
             return;
         }
     }
 
-    fprintf(stderr, "Ligne %d : routine inconnue : %s\n", yylineno, nom);
+    fprintf(stderr, "Ligne %d : Identifiant inconnue : %s\n", yylineno, nom);
     erreur_semantique = 1;
 }
 %}
@@ -62,7 +69,7 @@ programme:
     ALGORITHME ID sous_programmes VARIABLES declarations DEBUT instructions FIN
     {
         free($2);
-        puts(erreur_semantique ? "Algorithme invalide" : "Algorithme valide");
+        puts(erreur_semantique || erreur_lexicale ? "ALGORITHME INVALIDE" : "ALGORITHME VALIDE");
     }
     ;
 
@@ -147,12 +154,19 @@ type:
 
 void yyerror(const char *message)
 {
-    fprintf(stderr, "Ligne %d : erreur syntaxique : %s\n", yylineno, message);
+    fprintf(stderr, "Analyse lexical: ok \nAnalyse semantique: ok \nAnalyse syntaxique: Echec \n");
+    fprintf(stderr, "Ligne %d : syntaxe : %s\n", yylineno, message);
+    fprintf(stderr, "ALGORITME INVALIDE \n ");
 }
 
 int main(void)
 {
     int resultat = yyparse();
 
-    return resultat ? resultat : erreur_semantique;
+    if(erreur_lexicale){
+        printf("Algorithme invalide: erreur lexicale\n");
+        return 1;
+    }
+
+    return 0;
 }

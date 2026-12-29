@@ -73,9 +73,13 @@
 #include <stdlib.h>
 #include <string.h>
 
-int yylex(void);
-void yyerror(const char *message);
 extern int yylineno;
+int yylex(void);
+extern int erreur_lexicale;
+extern int yyparse();
+extern FILE *yyin;
+
+void yyerror(const char *message);
 
 char *noms_routines[50];
 int nombres_parametres[50];
@@ -91,24 +95,27 @@ static void declarer_routine(const char *nom, int nb_parametres)
 
 static void verifier_appel(const char *nom, int nb_arguments)
 {
-    int i;
 
+    int i;
     for (i = 0; i < nb_routines; i++) {
         if (strcmp(noms_routines[i], nom) == 0) {
             if (nombres_parametres[i] != nb_arguments) {
-                fprintf(stderr, "Ligne %d : %s attend %d parametre(s), %d recu(s)\n",
-                    yylineno, nom, nombres_parametres[i], nb_arguments);
+
+                fprintf(stderr, "Analyse lexical: ok \nAnalyse syntaxtique: ok \n");
+                fprintf(stderr, "Analyse semantique: Echec \n");
+
+                fprintf(stderr, "Ligne %d : %s attend %d parametre(s), %d recu(s)\n", yylineno, nom, nombres_parametres[i], nb_arguments);
                 erreur_semantique = 1;
             }
             return;
         }
     }
 
-    fprintf(stderr, "Ligne %d : routine inconnue : %s\n", yylineno, nom);
+    fprintf(stderr, "Ligne %d : Identifiant inconnue : %s\n", yylineno, nom);
     erreur_semantique = 1;
 }
 
-#line 112 "parser.tab.c"
+#line 119 "src/symbol_table.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -131,7 +138,7 @@ static void verifier_appel(const char *nom, int nb_arguments)
 #  endif
 # endif
 
-#include "parser.tab.h"
+#include "symbol_table.h"
 /* Symbol kind.  */
 enum yysymbol_kind_t
 {
@@ -570,10 +577,10 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,    62,    62,    70,    71,    76,    75,    79,    78,    84,
-      85,    89,    90,    94,    95,   100,   101,   105,   106,   110,
-     111,   112,   113,   114,   119,   120,   124,   125,   129,   130,
-     131,   132,   133,   134,   135,   136,   137,   138,   142,   143
+       0,    69,    69,    77,    78,    83,    82,    86,    85,    91,
+      92,    96,    97,   101,   102,   107,   108,   112,   113,   117,
+     118,   119,   120,   121,   126,   127,   131,   132,   136,   137,
+     138,   139,   140,   141,   142,   143,   144,   145,   149,   150
 };
 #endif
 
@@ -1193,124 +1200,124 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* programme: ALGORITHME ID sous_programmes VARIABLES declarations DEBUT instructions FIN  */
-#line 63 "src/parser.y"
+#line 70 "src/parser.y"
     {
         free((yyvsp[-6].texte));
-        puts(erreur_semantique ? "Algorithme invalide" : "Algorithme valide");
+        puts(erreur_semantique || erreur_lexicale ? "ALGORITHME INVALIDE" : "ALGORITHME VALIDE");
     }
-#line 1202 "parser.tab.c"
+#line 1209 "src/symbol_table.c"
     break;
 
   case 5: /* $@1: %empty  */
-#line 76 "src/parser.y"
+#line 83 "src/parser.y"
         { declarer_routine((yyvsp[-5].texte), (yyvsp[-3].nombre)); free((yyvsp[-5].texte)); }
-#line 1208 "parser.tab.c"
+#line 1215 "src/symbol_table.c"
     break;
 
   case 7: /* $@2: %empty  */
-#line 79 "src/parser.y"
+#line 86 "src/parser.y"
         { declarer_routine((yyvsp[-3].texte), (yyvsp[-1].nombre)); free((yyvsp[-3].texte)); }
-#line 1214 "parser.tab.c"
+#line 1221 "src/symbol_table.c"
     break;
 
   case 9: /* routine_id: ID  */
-#line 84 "src/parser.y"
+#line 91 "src/parser.y"
                        { (yyval.texte) = (yyvsp[0].texte); }
-#line 1220 "parser.tab.c"
+#line 1227 "src/symbol_table.c"
     break;
 
   case 10: /* routine_id: AFFICHER  */
-#line 85 "src/parser.y"
+#line 92 "src/parser.y"
                        { (yyval.texte) = strdup("Afficher"); }
-#line 1226 "parser.tab.c"
+#line 1233 "src/symbol_table.c"
     break;
 
   case 11: /* parametres: %empty  */
-#line 89 "src/parser.y"
+#line 96 "src/parser.y"
                         { (yyval.nombre) = 0; }
-#line 1232 "parser.tab.c"
+#line 1239 "src/symbol_table.c"
     break;
 
   case 12: /* parametres: liste_parametres  */
-#line 90 "src/parser.y"
+#line 97 "src/parser.y"
                         { (yyval.nombre) = (yyvsp[0].nombre); }
-#line 1238 "parser.tab.c"
+#line 1245 "src/symbol_table.c"
     break;
 
   case 13: /* liste_parametres: ID ':' type  */
-#line 94 "src/parser.y"
+#line 101 "src/parser.y"
                                   { free((yyvsp[-2].texte)); (yyval.nombre) = 1; }
-#line 1244 "parser.tab.c"
+#line 1251 "src/symbol_table.c"
     break;
 
   case 14: /* liste_parametres: liste_parametres ',' ID ':' type  */
-#line 96 "src/parser.y"
+#line 103 "src/parser.y"
         { free((yyvsp[-2].texte)); (yyval.nombre) = (yyvsp[-4].nombre) + 1; }
-#line 1250 "parser.tab.c"
+#line 1257 "src/symbol_table.c"
     break;
 
   case 16: /* declarations: declarations ID ':' type ';'  */
-#line 101 "src/parser.y"
+#line 108 "src/parser.y"
                                    { free((yyvsp[-3].texte)); }
-#line 1256 "parser.tab.c"
+#line 1263 "src/symbol_table.c"
     break;
 
   case 19: /* instruction: ID AFFEC expression ';'  */
-#line 110 "src/parser.y"
+#line 117 "src/parser.y"
                                         { free((yyvsp[-3].texte)); }
-#line 1262 "parser.tab.c"
+#line 1269 "src/symbol_table.c"
     break;
 
   case 22: /* instruction: LIRE '(' ID ')' ';'  */
-#line 113 "src/parser.y"
+#line 120 "src/parser.y"
                                         { free((yyvsp[-2].texte)); }
-#line 1268 "parser.tab.c"
+#line 1275 "src/symbol_table.c"
     break;
 
   case 23: /* instruction: routine_id '(' arguments ')' ';'  */
-#line 115 "src/parser.y"
+#line 122 "src/parser.y"
         { verifier_appel((yyvsp[-4].texte), (yyvsp[-2].nombre)); free((yyvsp[-4].texte)); }
-#line 1274 "parser.tab.c"
+#line 1281 "src/symbol_table.c"
     break;
 
   case 24: /* arguments: %empty  */
-#line 119 "src/parser.y"
+#line 126 "src/parser.y"
                        { (yyval.nombre) = 0; }
-#line 1280 "parser.tab.c"
+#line 1287 "src/symbol_table.c"
     break;
 
   case 25: /* arguments: liste_arguments  */
-#line 120 "src/parser.y"
+#line 127 "src/parser.y"
                        { (yyval.nombre) = (yyvsp[0].nombre); }
-#line 1286 "parser.tab.c"
+#line 1293 "src/symbol_table.c"
     break;
 
   case 26: /* liste_arguments: expression  */
-#line 124 "src/parser.y"
+#line 131 "src/parser.y"
                                    { (yyval.nombre) = 1; }
-#line 1292 "parser.tab.c"
+#line 1299 "src/symbol_table.c"
     break;
 
   case 27: /* liste_arguments: liste_arguments ',' expression  */
-#line 125 "src/parser.y"
+#line 132 "src/parser.y"
                                      { (yyval.nombre) = (yyvsp[-2].nombre) + 1; }
-#line 1298 "parser.tab.c"
+#line 1305 "src/symbol_table.c"
     break;
 
   case 33: /* expression: routine_id '(' arguments ')'  */
-#line 134 "src/parser.y"
+#line 141 "src/parser.y"
                                     { verifier_appel((yyvsp[-3].texte), (yyvsp[-1].nombre)); free((yyvsp[-3].texte)); }
-#line 1304 "parser.tab.c"
+#line 1311 "src/symbol_table.c"
     break;
 
   case 34: /* expression: ID  */
-#line 135 "src/parser.y"
+#line 142 "src/parser.y"
                                     { free((yyvsp[0].texte)); }
-#line 1310 "parser.tab.c"
+#line 1317 "src/symbol_table.c"
     break;
 
 
-#line 1314 "parser.tab.c"
+#line 1321 "src/symbol_table.c"
 
       default: break;
     }
@@ -1503,17 +1510,24 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 146 "src/parser.y"
+#line 153 "src/parser.y"
 
 
 void yyerror(const char *message)
 {
-    fprintf(stderr, "Ligne %d : erreur syntaxique : %s\n", yylineno, message);
+    fprintf(stderr, "Analyse lexical: ok \nAnalyse semantique: ok \nAnalyse syntaxique: Echec \n");
+    fprintf(stderr, "Ligne %d : syntaxe : %s\n", yylineno, message);
+    fprintf(stderr, "ALGORITME INVALIDE \n ");
 }
 
 int main(void)
 {
     int resultat = yyparse();
 
-    return resultat ? resultat : erreur_semantique;
+    if(erreur_lexicale){
+        printf("Algorithme invalide: erreur lexicale\n");
+        return 1;
+    }
+
+    return 0;
 }

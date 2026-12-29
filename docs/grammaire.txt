@@ -1,0 +1,102 @@
+        GRAMMAIRE
+
+Est un quadruplet  G = ( N, T, P, S )
+
+ou :
+
+l'axiome S = Programme
+
+les Non terminaux N = {
+    Programme,
+    sous_programme,
+    routine_id,
+    paramtres,
+    liste_parametre,
+    declarations,
+    instructions,
+    instruction,
+    liste_arguments,
+    expression,
+    type
+}
+
+
+les  Terminaux  T = {
+    ALGORITHME
+    FONCTION 
+    FINFONCTION 
+    PROCEDURE
+    FINPROCEDURE
+    DEBUT 
+    FIN 
+    VARIABLES 
+    RETOURNER 
+    ECRIRE 
+    AFFICHER 
+    LIRE 
+    ENTIER 
+    REEL 
+    ENTIER_CONST 
+    REEL_CONST 
+    CHAINE_CONST 
+    AFFEC
+    () : , ; + - * / %
+}
+
+
+
+les  regles de productions P = {
+
+    programme :: = ALGORITHME ID sous_programmes VARIABLES declarations DEBUT instructions FIN
+   
+
+    sous_programmes :: = epsilon | sous_programmes sous_programme
+    
+
+    sous_programme :: = FONCTION routine_id '(' parametres ')' ':' type DEBUT instructions FINFONCTION
+                        | PROCEDURE routine_id '(' parametres ')' DEBUT instructions FINPROCEDURE
+    
+
+    routine_id :: = ID | AFFICHER         
+    
+
+    parametres :: = epsilon | liste_parametres  
+    
+
+    liste_parametres :: = ID ':' type  | liste_parametres ',' ID ':' type
+
+    declarations :: = epsilon | declarations ID ':' type ';'
+    
+
+    instructions :: = epsilon | instructions instruction
+
+    instruction :: = ID AFFEC expression ';' | RETOURNER expression ';' | ECRIRE '(' expression ')' ';'
+                    | LIRE '(' ID ')' ';' | routine_id '(' arguments ')' ';'
+
+    arguments:: = epsilon | liste_arguments  
+    
+
+    liste_arguments :: = expression  | liste_arguments ',' expression 
+    
+
+    expression :: = expression '+' expression | expression '-' expression | expression '*' expression
+                    | expression '/' expression | '(' expression ')' | routine_id '(' arguments ')'  | ID                           
+                    | ENTIER_CONST  | REEL_CONST | CHAINE_CONST
+
+    type :: = ENTIER | REEL
+        
+}
+
+
+les operations + - * / sont associatifs a gauche ligne 61 62 de perser.y l'indique
+les parenthese sont prioritaires
+
+-> Epsilon : represente le mot vide 
+-> Les non terminaux sont optionnels
+-> Les arguments sont obligatoires
+-> Un parametre sans type est rejete : Erreur syntaxique
+-> Les erreurs semantiques: 
+    Le nombre de parametres
+    Le type des parametres
+    Le retour n'est pas autorise dans les procedures
+
