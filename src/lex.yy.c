@@ -857,153 +857,153 @@ do_action:	/* This label is used only to access EOF actions. */
 case 1:
 YY_RULE_SETUP
 #line 18 "src/lexer.l"
-{ AFFICHER("algorithme");    return ALGORITHME; }
+{ AFFICHER("Mot cle");      return ALGORITHME; }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
 #line 19 "src/lexer.l"
-{ AFFICHER("algorithme");    return ALGORITHME; }
+{ AFFICHER("Mot cle");      return ALGORITHME; }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
 #line 20 "src/lexer.l"
-{ AFFICHER("Fonction");      return FONCTION; }
+{ AFFICHER("Mot cle");      return FONCTION; }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
 #line 21 "src/lexer.l"
-{ AFFICHER("FinFonction");   return FINFONCTION; }
+{ AFFICHER("Mot cle");      return FINFONCTION; }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
 #line 22 "src/lexer.l"
-{ AFFICHER("Procedure");     return PROCEDURE; }
+{ AFFICHER("Mot cle");      return PROCEDURE; }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
 #line 23 "src/lexer.l"
-{ AFFICHER("FinProcedure");  return FINPROCEDURE; }
+{ AFFICHER("Mot cle");      return FINPROCEDURE; }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
 #line 24 "src/lexer.l"
-{ AFFICHER("Debut");         return DEBUT; }
+{ AFFICHER("Mot cle");      return DEBUT; }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
 #line 25 "src/lexer.l"
-{ AFFICHER("Fin");           return FIN; }
+{ AFFICHER("Mot cle");      return FIN; }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
 #line 26 "src/lexer.l"
-{ AFFICHER("Variable");      return VARIABLES; }
+{ AFFICHER("Mot cle");      return VARIABLES; }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
 #line 27 "src/lexer.l"
-{ AFFICHER("Retourne");      return RETOURNER; }
+{ AFFICHER("Mot cle");      return RETOURNER; }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
 #line 28 "src/lexer.l"
-{ AFFICHER("Ecrire");        return ECRIRE; }
+{ AFFICHER("Mot cle");      return ECRIRE; }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
 #line 29 "src/lexer.l"
-{ AFFICHER("Affiche");       return AFFICHER; }
+{ AFFICHER("Mot cle");      return AFFICHER; }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
 #line 30 "src/lexer.l"
-{ AFFICHER("Lire");          return LIRE; }
+{ AFFICHER("Mot cle");      return LIRE; }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
 #line 31 "src/lexer.l"
-{ AFFICHER("Type");          return ENTIER; }
+{ AFFICHER("Mot cle");      return ENTIER; }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
 #line 32 "src/lexer.l"
-{ AFFICHER("Type");          return REEL; }
+{ AFFICHER("Mot cle");      return REEL; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
 #line 34 "src/lexer.l"
-{ AFFICHER("ID");        yylval.texte = strdup(yytext); return ID; }
+{ AFFICHER("ID");               yylval.texte = strdup(yytext); return ID; }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
 #line 35 "src/lexer.l"
-{ AFFICHER("Reel");      return REEL_CONST; }
+{ AFFICHER("Const_Numeriq");    return REEL_CONST; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
 #line 36 "src/lexer.l"
-{ AFFICHER("Entier");    return ENTIER_CONST; }
+{ AFFICHER("Const_Numeriq");    return ENTIER_CONST; }
 	YY_BREAK
 case 19:
 /* rule 19 can match eol */
 YY_RULE_SETUP
 #line 37 "src/lexer.l"
-{ AFFICHER("ID");        return CHAINE_CONST; }
+{ AFFICHER("ID");               return CHAINE_CONST; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
 #line 38 "src/lexer.l"
-{ AFFICHER("Affec");     return AFFEC; }
+{ AFFICHER("Operateur");        return AFFEC; }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
 #line 39 "src/lexer.l"
-{ AFFICHER("Add");       return '+'; }
+{ AFFICHER("Operateur");        return '+'; }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
 #line 40 "src/lexer.l"
-{ AFFICHER("Sous");      return '-'; }
+{ AFFICHER("Operateur");        return '-'; }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
 #line 41 "src/lexer.l"
-{ AFFICHER("Mult");      return '*'; }
+{ AFFICHER("Operateur");        return '*'; }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
 #line 42 "src/lexer.l"
-{ AFFICHER("Div");       return '/'; }
+{ AFFICHER("Operateur");        return '/'; }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
 #line 43 "src/lexer.l"
-{ AFFICHER("Par_Ouv");   return '('; }
+{ AFFICHER("Separateur");       return '('; }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
 #line 44 "src/lexer.l"
-{ AFFICHER("Par_Fer");   return ')'; }
+{ AFFICHER("Separateur");       return ')'; }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
 #line 45 "src/lexer.l"
-{ AFFICHER("Virgule");   return ','; }
+{ AFFICHER("Separateur");       return ','; }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
 #line 46 "src/lexer.l"
-{ AFFICHER("Pt_virg");   return ';'; }
+{ AFFICHER("Separateur");       return ';'; }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
 #line 47 "src/lexer.l"
-{ AFFICHER("Deux_pt");   return ':'; }
+{ AFFICHER("Separateur");       return ':'; }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
 #line 48 "src/lexer.l"
-{ AFFICHER("Modulo");    return '%'; }
+{ AFFICHER("Operateur");        return '%'; }
 	YY_BREAK
 case 31:
 /* rule 31 can match eol */
@@ -1015,7 +1015,7 @@ case 32:
 YY_RULE_SETUP
 #line 50 "src/lexer.l"
 {   
-                                    fprintf(stderr, "Analyse semantique: OK \n Analyse semantique: OK \nAnalyse lexicale: Echec\n ");
+                                    fprintf(stderr, "Analyse semantique: OK \nAnalyse syntaxique: OK \nAnalyse lexicale: Echec\n ");
                                     fprintf(stderr, "Ligne %d : caractere '%s' invalide \n", yylineno, yytext);
                                     erreur_lexicale = 1; 
                                     return ID;
@@ -1025,7 +1025,7 @@ case 33:
 YY_RULE_SETUP
 #line 56 "src/lexer.l"
 { 
-                            fprintf(stderr, "Analyse semantique: OK \nAnalyse semantique: OK \nAnalyse lexicale: Echec\n");
+                            fprintf(stderr, "Analyse semantique: OK \nAnalyse syntaxique: OK \nAnalyse lexicale: Echec\n");
                             fprintf(stderr, "Ligne %d : caractere '%s' invalide \n", yylineno, yytext);
                             erreur_lexicale = 1;
                         }
